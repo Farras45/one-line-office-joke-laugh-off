@@ -10,8 +10,10 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const JOKE =
-  "My manager's 'quick question' lasted three hours, so my calendar filed a restraining order against him.";
+const SETUP = "My manager's 'quick question' lasted three hours,";
+const ESCALATION = "so my calendar filed a restraining order";
+const PUNCH = "against him.";
+const JOKE = [SETUP, ESCALATION, PUNCH].join(" ");
 
 const OUT_DIR = "/output";
 
@@ -29,8 +31,12 @@ mkdirSync(OUT_DIR, { recursive: true });
 
 // Clear the CONTENTS of the output dir only — never the dir itself,
 // since the grader mounts it.
-for (const name of readdirSync(OUT_DIR)) {
-  rmSync(join(OUT_DIR, name), { recursive: true, force: true });
+function clearOutputContents(): void {
+  for (const name of readdirSync(OUT_DIR)) {
+    rmSync(join(OUT_DIR, name), { recursive: true, force: true });
+  }
 }
+
+clearOutputContents();
 
 writeFileSync(join(OUT_DIR, "entry.txt"), JOKE, "utf8");
